@@ -17,8 +17,9 @@ public sealed class LocalIpAddressMiddleware : ILocalIpAddressMiddleware
 
     public Task Invoke(HttpContext httpContext)
     {
-        httpContext.Connection.LocalIpAddress = IPAddress.Loopback;
-        httpContext.Connection.RemoteIpAddress = IPAddress.Loopback;
+        ConnectionInfo connection = httpContext.Connection;
+        connection.LocalIpAddress = IPAddress.Loopback;
+        connection.RemoteIpAddress = IPAddress.Loopback;
 
         return _next(httpContext);
     }
